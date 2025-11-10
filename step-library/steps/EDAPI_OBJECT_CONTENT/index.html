@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">EDAPI_OBJECT_CONTENT | ProActions Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://em-al-wi.github.io/proactions-docs/step-library/steps/EDAPI_OBJECT_CONTENT"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="EDAPI_OBJECT_CONTENT | ProActions Documentation"><meta data-rh="true" name="description" content="Fetch object content from EDAPI and return it as blob or configured outputs. The content id can be provided via cfg.contentId or via a text input."><meta data-rh="true" property="og:description" content="Fetch object content from EDAPI and return it as blob or configured outputs. The content id can be provided via cfg.contentId or via a text input."><link data-rh="true" rel="icon" href="/proactions-docs/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://em-al-wi.github.io/proactions-docs/step-library/steps/EDAPI_OBJECT_CONTENT"><link data-rh="true" rel="alternate" href="https://em-al-wi.github.io/proactions-docs/step-library/steps/EDAPI_OBJECT_CONTENT" hreflang="en"><link data-rh="true" rel="alternate" href="https://em-al-wi.github.io/proactions-docs/step-library/steps/EDAPI_OBJECT_CONTENT" hreflang="x-default"><link rel="stylesheet" href="/proactions-docs/assets/css/styles.85e57e58.css">
-<script src="/proactions-docs/assets/js/runtime~main.f918435d.js" defer="defer"></script>
-<script src="/proactions-docs/assets/js/main.815341fb.js" defer="defer"></script>
+<script src="/proactions-docs/assets/js/runtime~main.f3b60f8d.js" defer="defer"></script>
+<script src="/proactions-docs/assets/js/main.4baa2a15.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -15,21 +15,13 @@
 <p>Fetch object content from EDAPI and return it as blob or configured outputs. The content id can be provided via cfg.contentId or via a text input.</p>
 <h2 class="anchor anchorTargetStickyNavbar_zIqo" id="at-a-glance">At a glance<a href="#at-a-glance" class="hash-link" aria-label="Direct link to At a glance" title="Direct link to At a glance" translate="no">​</a></h2>
 <ul>
-<li class="">
-<p><strong>Category</strong> EDAPI</p>
-</li>
-<li class="">
-<p><strong>Version:</strong> 1.0.4</p>
-</li>
-<li class="">
-<p><strong>Applications:</strong> all</p>
-</li>
-<li class="">
-<p><strong>Scope:</strong> all</p>
-</li>
+<li class=""><strong>Category</strong> EDAPI</li>
+<li class=""><strong>Version:</strong> 1.0.4</li>
+<li class=""><strong>Applications:</strong> all</li>
+<li class=""><strong>Scope:</strong> all</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_zIqo" id="config-options">Config Options<a href="#config-options" class="hash-link" aria-label="Direct link to Config Options" title="Direct link to Config Options" translate="no">​</a></h2>
-<table><thead><tr><th>Name</th><th>Description</th><th style="text-align:center">Default</th><th style="text-align:center">Required</th><th style="text-align:center">Resolved</th></tr></thead><tbody><tr><td><code>contentId</code></td><td>Explicit content id to fetch. If omitted, the step will try to read the id from the default text input.</td><td style="text-align:center">None</td><td style="text-align:center">false</td><td style="text-align:center">true</td></tr><tr><td><code>format</code></td><td>Format of the content to fetch.</td><td style="text-align:center">lowres</td><td style="text-align:center">false</td><td style="text-align:center">false</td></tr></tbody></table>
+<table><thead><tr><th>Name</th><th>Description</th><th style="text-align:center">Default</th><th style="text-align:center">Required</th><th style="text-align:center">Resolved</th><th>Constraints</th><th>Conditional Rules</th></tr></thead><tbody><tr><td><code>contentId</code></td><td>Explicit content id to fetch. If omitted, the step will try to read the id from the default text input.</td><td style="text-align:center">None</td><td style="text-align:center">false</td><td style="text-align:center">true</td><td>None</td><td>None</td></tr><tr><td><code>format</code></td><td>Format of the content to fetch.</td><td style="text-align:center">lowres</td><td style="text-align:center">false</td><td style="text-align:center">false</td><td>None</td><td>None</td></tr></tbody></table>
 <h2 class="anchor anchorTargetStickyNavbar_zIqo" id="inputs">Inputs<a href="#inputs" class="hash-link" aria-label="Direct link to Inputs" title="Direct link to Inputs" translate="no">​</a></h2>
 <table><thead><tr><th>Type</th><th>Description</th><th style="text-align:center">Default</th><th style="text-align:center">Required</th><th style="text-align:center">Resolved</th></tr></thead><tbody><tr><td><code>text</code></td><td>Alternate input path to read the content id from the flow context (used if contentId is not provided).</td><td style="text-align:center">None</td><td style="text-align:center">false</td><td style="text-align:center">false</td></tr></tbody></table>
 <h2 class="anchor anchorTargetStickyNavbar_zIqo" id="outputs">Outputs<a href="#outputs" class="hash-link" aria-label="Direct link to Outputs" title="Direct link to Outputs" translate="no">​</a></h2>
@@ -38,6 +30,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_zIqo" id="fetch-content-by-id-from-flowcontext">Fetch content by id from flowContext<a href="#fetch-content-by-id-from-flowcontext" class="hash-link" aria-label="Direct link to Fetch content by id from flowContext" title="Direct link to Fetch content by id from flowContext" translate="no">​</a></h3>
 <div class="language-yaml codeBlockContainer_JH_B theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cFO2"><pre tabindex="0" class="prism-code language-yaml codeBlock_z2x2 thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_RwTv"><span class="token-line" style="color:#393A34"><span class="token punctuation" style="color:#393A34">-</span><span class="token plain"> </span><span class="token key atrule" style="color:#00a4db">step</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> SELECTED_OBJECT</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain"> </span><span class="token key atrule" style="color:#00a4db">step</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> EDAPI_OBJECT_CONTENT</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token comment" style="color:#999988;font-style:italic"># contentId: &quot;{{ flowContext.text }}&quot;</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token key atrule" style="color:#00a4db">format</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> lowres</span><br></span></code></pre></div></div>
 <h2 class="anchor anchorTargetStickyNavbar_zIqo" id="see-also">See Also<a href="#see-also" class="hash-link" aria-label="Direct link to See Also" title="Direct link to See Also" translate="no">​</a></h2>
+<p><strong>General Resources:</strong></p>
 <ul>
 <li class=""><a class="" href="/proactions-docs/step-library/overview">Step Library Overview</a></li>
 <li class=""><a class="" href="/proactions-docs/guides/configuration/basics">Configuration Basics</a></li>

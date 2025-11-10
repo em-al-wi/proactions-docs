@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">IF | ProActions Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://em-al-wi.github.io/proactions-docs/step-library/steps/IF"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="IF | ProActions Documentation"><meta data-rh="true" name="description" content="Execute a conditional branch based on a condition"><meta data-rh="true" property="og:description" content="Execute a conditional branch based on a condition"><link data-rh="true" rel="icon" href="/proactions-docs/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://em-al-wi.github.io/proactions-docs/step-library/steps/IF"><link data-rh="true" rel="alternate" href="https://em-al-wi.github.io/proactions-docs/step-library/steps/IF" hreflang="en"><link data-rh="true" rel="alternate" href="https://em-al-wi.github.io/proactions-docs/step-library/steps/IF" hreflang="x-default"><link rel="stylesheet" href="/proactions-docs/assets/css/styles.85e57e58.css">
-<script src="/proactions-docs/assets/js/runtime~main.f918435d.js" defer="defer"></script>
-<script src="/proactions-docs/assets/js/main.815341fb.js" defer="defer"></script>
+<script src="/proactions-docs/assets/js/runtime~main.f3b60f8d.js" defer="defer"></script>
+<script src="/proactions-docs/assets/js/main.4baa2a15.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -15,29 +15,61 @@
 <p>Execute a conditional branch based on a condition</p>
 <h2 class="anchor anchorTargetStickyNavbar_zIqo" id="at-a-glance">At a glance<a href="#at-a-glance" class="hash-link" aria-label="Direct link to At a glance" title="Direct link to At a glance" translate="no">​</a></h2>
 <ul>
-<li class="">
-<p><strong>Category</strong> Control</p>
-</li>
-<li class="">
-<p><strong>Version:</strong> 1.0.3</p>
-</li>
-<li class="">
-<p><strong>Applications:</strong> all</p>
-</li>
-<li class="">
-<p><strong>Scope:</strong> all</p>
-</li>
+<li class=""><strong>Category</strong> Control</li>
+<li class=""><strong>Version:</strong> 1.0.3</li>
+<li class=""><strong>Applications:</strong> all</li>
+<li class=""><strong>Scope:</strong> all</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_zIqo" id="when-to-use">When to Use<a href="#when-to-use" class="hash-link" aria-label="Direct link to When to Use" title="Direct link to When to Use" translate="no">​</a></h2>
+<p>Use <strong>IF</strong> when you need to execute different steps based on a true/false condition.</p>
+<p><strong>Use IF when:</strong></p>
+<ul>
+<li class="">You have a simple true/false decision to make</li>
+<li class="">You need to execute different workflows based on a condition</li>
+<li class="">You want to skip steps conditionally</li>
+<li class="">You need to validate data before proceeding</li>
+<li class="">You want to handle different cases in your workflow</li>
+</ul>
+<p><strong>Don&#x27;t use IF when:</strong></p>
+<ul>
+<li class="">You have multiple distinct values to match against - use <strong>SWITCH</strong> instead (cleaner for 3+ options)</li>
+<li class="">You need complex boolean logic with many conditions - consider <strong>SCRIPTING</strong> for readability</li>
+<li class="">You only need to check if a variable exists - template syntax {{ var }} handles this</li>
+</ul>
+<p><strong>Alternatives:</strong></p>
+<ul>
+<li class=""><strong>SWITCH</strong> - Better for matching one value against multiple specific cases</li>
+<li class=""><strong>SCRIPTING</strong> - Better for complex conditional logic with multiple variables</li>
+<li class=""><strong>TRY/catch</strong> - Better for error handling scenarios</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_zIqo" id="prerequisites">Prerequisites<a href="#prerequisites" class="hash-link" aria-label="Direct link to Prerequisites" title="Direct link to Prerequisites" translate="no">​</a></h2>
+<p><strong>Required Context:</strong></p>
+<ul>
+<li class="">Condition can reference any flowContext variables</li>
+<li class="">Template syntax {{ }} evaluates to JavaScript expressions</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_zIqo" id="config-options">Config Options<a href="#config-options" class="hash-link" aria-label="Direct link to Config Options" title="Direct link to Config Options" translate="no">​</a></h2>
-<table><thead><tr><th>Name</th><th>Description</th><th style="text-align:center">Default</th><th style="text-align:center">Required</th><th style="text-align:center">Resolved</th></tr></thead><tbody><tr><td><code>condition</code></td><td>The condition to evaluate. Can be a template expression with {{ }} syntax.</td><td style="text-align:center">None</td><td style="text-align:center">false</td><td style="text-align:center">true</td></tr><tr><td><code>test</code></td><td>Legacy alternative to condition. The condition to evaluate using JavaScript syntax.</td><td style="text-align:center">None</td><td style="text-align:center">false</td><td style="text-align:center">false</td></tr><tr><td><code>then</code></td><td>Steps to execute if the condition is true</td><td style="text-align:center">None</td><td style="text-align:center">false</td><td style="text-align:center">false</td></tr><tr><td><code>else</code></td><td>Steps to execute if the condition is false</td><td style="text-align:center">None</td><td style="text-align:center">false</td><td style="text-align:center">false</td></tr></tbody></table>
+<table><thead><tr><th>Name</th><th>Description</th><th style="text-align:center">Default</th><th style="text-align:center">Required</th><th style="text-align:center">Resolved</th><th>Constraints</th><th>Conditional Rules</th></tr></thead><tbody><tr><td><code>condition</code></td><td>The condition to evaluate. Can be a template expression with {{ }} syntax.</td><td style="text-align:center">None</td><td style="text-align:center">false</td><td style="text-align:center">true</td><td>None</td><td>None</td></tr><tr><td><code>test</code></td><td>Legacy alternative to condition. The condition to evaluate using JavaScript syntax.</td><td style="text-align:center">None</td><td style="text-align:center">false</td><td style="text-align:center">false</td><td>None</td><td>None</td></tr><tr><td><code>then</code></td><td>Steps to execute if the condition is true</td><td style="text-align:center">None</td><td style="text-align:center">false</td><td style="text-align:center">false</td><td>None</td><td>None</td></tr><tr><td><code>else</code></td><td>Steps to execute if the condition is false</td><td style="text-align:center">None</td><td style="text-align:center">false</td><td style="text-align:center">false</td><td>None</td><td>None</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_zIqo" id="step-level-validation-rules">Step-Level Validation Rules<a href="#step-level-validation-rules" class="hash-link" aria-label="Direct link to Step-Level Validation Rules" title="Direct link to Step-Level Validation Rules" translate="no">​</a></h3>
+<p><strong>Require Exactly One:</strong></p>
+<ul>
+<li class="">Exactly one of: condition, test</li>
+</ul>
 <h2 class="anchor anchorTargetStickyNavbar_zIqo" id="examples">Examples<a href="#examples" class="hash-link" aria-label="Direct link to Examples" title="Direct link to Examples" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_zIqo" id="basic-conditional-execution">Basic conditional execution<a href="#basic-conditional-execution" class="hash-link" aria-label="Direct link to Basic conditional execution" title="Direct link to Basic conditional execution" translate="no">​</a></h3>
-<div class="language-yaml codeBlockContainer_JH_B theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cFO2"><pre tabindex="0" class="prism-code language-yaml codeBlock_z2x2 thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_RwTv"><span class="token-line" style="color:#393A34"><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain"> </span><span class="token key atrule" style="color:#00a4db">step</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> IF</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">   </span><span class="token key atrule" style="color:#00a4db">condition</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;{{userInput}} === &#x27;yes&#x27;&quot;</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">   </span><span class="token key atrule" style="color:#00a4db">then</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">     </span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain"> </span><span class="token key atrule" style="color:#00a4db">step</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> SHOW_NOTIFICATION</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">       </span><span class="token key atrule" style="color:#00a4db">message</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;Proceeding...&quot;</span><br></span></code></pre></div></div>
+<div class="language-yaml codeBlockContainer_JH_B theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cFO2"><pre tabindex="0" class="prism-code language-yaml codeBlock_z2x2 thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_RwTv"><span class="token-line" style="color:#393A34"><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain"> </span><span class="token key atrule" style="color:#00a4db">step</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> IF</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">   </span><span class="token key atrule" style="color:#00a4db">condition</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;{{ userInput === &#x27;yes&#x27; }}&quot;</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">   </span><span class="token key atrule" style="color:#00a4db">then</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">     </span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain"> </span><span class="token key atrule" style="color:#00a4db">step</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> SHOW_NOTIFICATION</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">       </span><span class="token key atrule" style="color:#00a4db">message</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;Proceeding...&quot;</span><br></span></code></pre></div></div>
 <h2 class="anchor anchorTargetStickyNavbar_zIqo" id="see-also">See Also<a href="#see-also" class="hash-link" aria-label="Direct link to See Also" title="Direct link to See Also" translate="no">​</a></h2>
+<p><strong>Related Steps:</strong></p>
+<ul>
+<li class=""><strong><a class="" href="/proactions-docs/step-library/steps/SWITCH">SWITCH</a></strong> - Alternative for multi-value matching: Use SWITCH when checking one variable against 3+ specific values. Use IF for true/false or 2-value conditions.</li>
+<li class=""><strong><a class="" href="/proactions-docs/step-library/steps/SCRIPTING">SCRIPTING</a></strong> - Alternative for complex logic: Use SCRIPTING for complex boolean logic with many variables. Use IF for simple condition checks.</li>
+<li class=""><strong><a class="" href="/proactions-docs/step-library/steps/SET">SET</a></strong> - Use together for conditional assignment: Wrap SET in IF to conditionally set variables.</li>
+</ul>
+<p><strong>General Resources:</strong></p>
 <ul>
 <li class=""><a class="" href="/proactions-docs/step-library/overview">Step Library Overview</a></li>
 <li class=""><a class="" href="/proactions-docs/guides/configuration/basics">Configuration Basics</a></li>
 <li class=""><a class="" href="/proactions-docs/guides/examples/headline-suggestions">Examples</a></li>
-</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"></nav></div></div><div class="col col--3"><div class="tableOfContents_P0JP thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#at-a-glance" class="table-of-contents__link toc-highlight">At a glance</a></li><li><a href="#config-options" class="table-of-contents__link toc-highlight">Config Options</a></li><li><a href="#examples" class="table-of-contents__link toc-highlight">Examples</a><ul><li><a href="#basic-conditional-execution" class="table-of-contents__link toc-highlight">Basic conditional execution</a></li></ul></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See Also</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2025 Eidosmedia. Built with Docusaurus.</div></div></div></footer></div>
+</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"></nav></div></div><div class="col col--3"><div class="tableOfContents_P0JP thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#at-a-glance" class="table-of-contents__link toc-highlight">At a glance</a></li><li><a href="#when-to-use" class="table-of-contents__link toc-highlight">When to Use</a></li><li><a href="#prerequisites" class="table-of-contents__link toc-highlight">Prerequisites</a></li><li><a href="#config-options" class="table-of-contents__link toc-highlight">Config Options</a><ul><li><a href="#step-level-validation-rules" class="table-of-contents__link toc-highlight">Step-Level Validation Rules</a></li></ul></li><li><a href="#examples" class="table-of-contents__link toc-highlight">Examples</a><ul><li><a href="#basic-conditional-execution" class="table-of-contents__link toc-highlight">Basic conditional execution</a></li></ul></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See Also</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2025 Eidosmedia. Built with Docusaurus.</div></div></div></footer></div>
 </body>
 </html>
